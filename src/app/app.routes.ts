@@ -16,6 +16,8 @@ import { Mussoorie } from './mussoorie/mussoorie';
 import { Hyderabad } from './hyderabad/hyderabad';
 import { Puducherry } from './puducherry/puducherry';
 import { AboutUs } from './about-us/about-us';
+import { BookNow } from './book-now/book-now';
+import { Contact } from './contact/contact';
 
 export const routes: Routes = [
     {path:"",component:Home},
@@ -34,7 +36,9 @@ export const routes: Routes = [
     {path:"mussoorie",component:Mussoorie},
     {path:"hyderabad",component:Hyderabad},
     {path:"puducherry",component:Puducherry},
-    {path:"about-us",component:AboutUs}
+    {path:"about-us",component:AboutUs},
+    {path:"app-book-now",component:BookNow},
+    {path:'contact-us',component:Contact}
 
 
 

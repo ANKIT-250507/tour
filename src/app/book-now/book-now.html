@@ -1,0 +1,67 @@
+<div class="booking-page">
+  <div class="booking-container">
+    <h2>Book Your Tour Now!</h2>
+    <p>Fill the form to get an approximate price and confirm your booking</p>
+
+    <form (ngSubmit)="submitBooking()" #bookingForm="ngForm">
+
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" ngModel required placeholder="Enter your name">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" ngModel required placeholder="Enter your email">
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" ngModel required placeholder="Enter your phone">
+      </div>
+
+      <div class="form-group">
+        <label for="location">Select Location</label>
+        <select id="location" name="location" ngModel required (change)="calculatePrice()">
+          <option value="" disabled selected>Select your destination</option>
+          <option value="mumbai">Mumbai</option>
+          <option value="delhi">Delhi</option>
+          <option value="kerala">Kerala</option>
+          <option value="goa">Goa</option>
+          <option value="jaipur">Jaipur</option>
+          <option value="varanasi">Varanasi</option>
+          <option value="jaisalmer">Jaisalmer</option>
+          <option value="ladakh">Ladakh</option>
+          <option value="manali">Manali</option>
+          <option value="shimla">Shimla</option>
+          <option value="amritsar">Amritsar</option>
+          <option value="sikkim">Sikkim</option>
+          <option value="mussoorie">Mussoorie</option>
+          <option value="hyderabad">Hyderabad</option>
+          <option value="puducherry">Puducherry</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="goingDate">Going Date</label>
+        <input type="date" id="goingDate" name="goingDate" ngModel required (change)="calculatePrice()">
+      </div>
+
+      <div class="form-group">
+        <label for="comingDate">Coming Date</label>
+        <input type="date" id="comingDate" name="comingDate" ngModel required (change)="calculatePrice()">
+      </div>
+
+      <div class="form-group">
+        <label for="people">Number of People</label>
+        <input type="number" id="people" name="people" ngModel required min="1" placeholder="1" (input)="calculatePrice()">
+      </div>
+
+      <div class="price">
+        <h3 *ngIf="approxPrice">Approx Price: ₹{{ approxPrice }}</h3>
+      </div>
+
+      <button type="submit" [disabled]="!bookingForm.valid">Book Now</button>
+    </form>
+  </div>
+</div>

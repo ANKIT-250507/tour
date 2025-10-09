@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { RouterLink, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-kerala',
-  imports: [],
+  imports: [RouterLink,RouterModule],
   templateUrl: './kerala.html',
   styleUrl: './kerala.css'
 })
